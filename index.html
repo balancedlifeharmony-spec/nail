@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hammer & Nail – Purpose Strikes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- React 18 UMD + Babel (so we can inline JSX) -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    .fade-enter { opacity: 0; transform: translateY(8px); }
+    .fade-enter-active { opacity: 1; transform: translateY(0); transition: opacity .35s, transform .35s; }
+  </style>
+</head>
+<body class="min-h-screen bg-yellow-50 text-gray-800">
+  <main id="root" class="min-h-screen flex items-center justify-center px-4 py-10"></main>
+
+  <script type="text/babel">
+    const slides = [
+      { text: "In a quiet workshop, a small nail stared up from a wooden table. 'Why am I here?'" },
+      { text: "Across the table, a hammer rested. 'You’ll find out soon,' said the hammer. 'Be ready.'" },
+      { text: "A hand lifted them. The nail was set against wood. '*Wait… what’s happening?!*'" },
+      { text: "*THUD!* 'Ouch!' — 'I’m not striking to hurt you,' said the hammer. 'I’m helping you.'" },
+      { text: "'It feels like I’m being forced down.' — 'Yes. Depth is where you hold things together.'" },
+      { text: "Strike after strike. Pain. Pressure. Doubt. 'This is too much.' — 'You’re becoming essential.'" },
+      { text: "Silence. The nail now held two beams. 'Did I do that?' — 'Without you, nothing stays in place.'" },
+      { text: "Zoom out: a finished shelter. What felt like punishment was placement." },
+      { text:
+`Reflection:
+Many stay on the surface—afraid of hurt or of missing out.
+They chase what's popular, not what's purposeful—and end up disconnected.
+
+What if the pressure you’re under is precision, not punishment?
+What if you’re being placed exactly where you’re needed most?
+
+⬇ Write your reflection below.` },
+      { text:
+`To build a similar storytelling app/website for your company or personal brand:
+info@victoryhourmedia.com • www.victoryhourmedia.com
+Let’s build something meaningful together.` }
+    ];
+
+    function App() {
+      const [i, setI] = React.useState(0);
+      const [animKey, setAnimKey] = React.useState(0);
+
+      const next = () => {
+        if (i < slides.length - 1) {
+          setI(i + 1);
+          setAnimKey(animKey + 1);
+        }
+      };
+
+      React.useEffect(() => {
+        const el = document.querySelector("#slide");
+        if (!el) return;
+        el.classList.add("fade-enter");
+        requestAnimationFrame(() => el.classList.add("fade-enter-active"));
+        const t = setTimeout(() => el.classList.remove("fade-enter", "fade-enter-active"), 400);
+        return () => clearTimeout(t);
+      }, [animKey]);
+
+      return (
+        <div className="max-w-xl w-full bg-white p-6 rounded-xl shadow text-center">
+          <p id="slide" key={animKey} className="text-lg md:text-xl whitespace-pre-line font-serif">
+            {slides[i].text}
+          </p>
+
+          {i === slides.length - 2 && (
+            <textarea
+              rows="4"
+              placeholder="What are you afraid to go deeper into? What would change if you embraced the strike?"
+              className="w-full mt-6 p-3 border border-gray-300 rounded-md"
+            ></textarea>
+          )}
+
+          <button
+            onClick={next}
+            disabled={i >= slides.length - 1}
+            className="mt-6 px-5 py-2 rounded-full bg-yellow-600 hover:bg-yellow-700 text-white disabled:opacity-50"
+          >
+            {i < slides.length - 1 ? "Next" : "Done"}
+          </button>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>
